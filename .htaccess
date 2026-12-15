@@ -1,44 +1,12 @@
 # Truptyum Foods LLP - Apache / cPanel Optimization & International SEO
 
-# 1. Force HTTPS
+# 1. Force HTTPS (Avoid forced Accept-Language 302 redirects for SEO crawlability)
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Exclude static assets (css, js, images, etc.) and search engine crawlers from auto-redirects
-    RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|yandexbot|slurp|duckduckbot|baiduspider) [NC]
-    RewriteRule ^ - [L]
-
-    # Stop redirect loops if already inside a language subfolder
-    RewriteCond %{REQUEST_URI} ^/(de|fr|es|ru|uk|au)/ [NC]
-    RewriteRule ^ - [L]
-
-    # 1. German Visitors -> /de/
-    RewriteCond %{HTTP:Accept-Language} ^de [NC]
-    RewriteRule ^(.*)$ /de/$1 [R=302,L]
-
-    # 2. French Visitors -> /fr/
-    RewriteCond %{HTTP:Accept-Language} ^fr [NC]
-    RewriteRule ^(.*)$ /fr/$1 [R=302,L]
-
-    # 3. Spanish Visitors -> /es/
-    RewriteCond %{HTTP:Accept-Language} ^es [NC]
-    RewriteRule ^(.*)$ /es/$1 [R=302,L]
-
-    # 4. Russian Visitors -> /ru/
-    RewriteCond %{HTTP:Accept-Language} ^ru [NC]
-    RewriteRule ^(.*)$ /ru/$1 [R=302,L]
-
-    # 5. UK Visitors -> /uk/
-    RewriteCond %{HTTP:Accept-Language} ^en-gb [NC]
-    RewriteRule ^(.*)$ /uk/$1 [R=302,L]
-
-    # 6. Australia Visitors -> /au/
-    RewriteCond %{HTTP:Accept-Language} ^en-au [NC]
-    RewriteRule ^(.*)$ /au/$1 [R=302,L]
 </IfModule>
 
 # 2. GZIP / Deflate Compression for Speed & Core Web Vitals

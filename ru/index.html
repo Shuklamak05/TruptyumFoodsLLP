@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../css/style.css?v=1.1.0" rel="stylesheet"/>
+<link href="../css/style.css?v=1.1.1" rel="stylesheet"/>
 <!-- Open Graph / Social Media Meta Tags -->
 <meta content="website" property="og:type"/>
 <meta content="Truptyum Foods" property="og:site_name"/>
@@ -44,6 +44,7 @@
 <link href="https://truptyumfoods.com/fr/" hreflang="fr-fr" rel="alternate"/>
 <link href="https://truptyumfoods.com/es/" hreflang="es-es" rel="alternate"/>
 <link href="https://truptyumfoods.com/ru/" hreflang="ru-ru" rel="alternate"/>
+<link rel="alternate" hreflang="ja-jp" href="https://truptyumfoods.com/ja/" />
 <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,6 +89,7 @@
 <a href="../fr/index.html"><span class="flag">🇫🇷</span> Français</a>
 <a href="../es/index.html"><span class="flag">🇪🇸</span> Español</a>
 <a class="active" href="../ru/index.html"><span class="flag">🇷🇺</span> Русский</a>
+<a href="../ja/index.html"><span class="flag">🇯🇵</span> 日本語</a>
 </div>
 </div>
 </nav>
@@ -102,7 +104,7 @@
 <section class="hero" id="home">
 <div class="hero-slider">
 <!-- Slide 1: Freeze-Dried Goods -->
-<div class="hero-slide" style="background-image: url('../images/hero-bg-1.jpg');">
+<div class="hero-slide" style="background-image: url('../images/hero-bg-1.jpg?v=1.1.0');">
 <div class="container">
 <div class="hero-content-wrapper">
 <span class="section-subtitle" style="color: var(--accent); background-color: var(--accent-light);">100 % Без консервантов</span>
@@ -116,7 +118,7 @@
 </div>
 </div>
 <!-- Slide 2: Lyophilization -->
-<div class="hero-slide" style="background-image: url('../images/hero-bg-2.jpg');">
+<div class="hero-slide" style="background-image: url('../images/hero-bg-2.jpg?v=1.1.0');">
 <div class="container">
 <div class="hero-content-wrapper">
 <span class="section-subtitle">Передовые Технологии</span>
@@ -130,7 +132,7 @@
 </div>
 </div>
 <!-- Slide 3: Контрактное производство -->
-<div class="hero-slide" style="background-image: url('../images/hero-bg-3.jpg');">
+<div class="hero-slide" style="background-image: url('../images/hero-bg-3.jpg?v=1.1.0');">
 <div class="container">
 <div class="hero-content-wrapper">
 <span class="section-subtitle" style="color: #00bcd4; background-color: rgba(0,188,212,0.1);">Контрактное
@@ -138,7 +140,7 @@
 <h2 class="hero-title">Услуги Private Label и СТМ</h2>
 <p>Доверьте нам переработку продуктов, фасовку и сублимацию для получения качественных, сертифицированных и готовых к продаже результатов.</p>
 <div class="btn-group">
-<a class="btn btn-primary" href="#services">View Услуги</a>
+<a class="btn btn-primary" href="#services">Смотреть Услуги</a>
 <a class="btn btn-outline" href="#contact">Отправить Запрос</a>
 </div>
 </div>
@@ -162,7 +164,7 @@
 <div class="organic-media-bg bg-primary-blob"></div>
 <div class="organic-media-card about-media-card">
 <div class="card-media-inner">
-<img alt="TruptYum Foods Exhibition &amp; Facility" height="1280" loading="lazy" src="../images/plant-loading.png" width="990"/>
+<img alt="TruptYum Foods Exhibition &amp; Facility" height="1280" loading="lazy" src="../images/plant-loading.png?v=1.1.0" width="990"/>
 <div class="card-floating-badge">
 <span class="badge-dot"></span>
 <span>Международные стандарты качества</span>
@@ -207,7 +209,7 @@
 <div class="organic-media-bg bg-accent-blob"></div>
 <div class="organic-media-card">
 <div class="card-media-inner">
-<img alt="Freeze Dryer Lyophilization System" height="960" loading="lazy" src="../images/plant-dryer.png" width="1280"/>
+<img alt="Freeze Dryer Lyophilization System" height="960" loading="lazy" src="../images/plant-dryer.png?v=1.1.0" width="1280"/>
 <div class="card-floating-badge">
 <span class="badge-dot" style="background-color: var(--accent); box-shadow: 0 0 0 3px rgba(247, 156, 0, 0.25);"></span>
 <span>Промышленный сублиматор 1200 | Лиофилизационная система</span>
@@ -226,7 +228,7 @@
 <svg fill="var(--primary)" height="18" viewbox="0 0 20 20" width="18">
 <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 111.414-1.414L9 10.586l3.293-3.293a1 1 0 111.414 1.414z"></path>
 </svg>
-<strong>Заморозка:</strong> Быстрое шоковое замораживание до -40°C.
+<strong>Заморозка:</strong> Быстрое шоковое замораживание до upto -40°C.
                         </li>
 <li class="row-feature-item">
 <svg fill="var(--primary)" height="18" viewbox="0 0 20 20" width="18">
@@ -256,8 +258,7 @@
 <div class="organic-media-card">
 <div class="card-media-inner">
 <picture>
-<source srcset="../images/custom-dev-card.webp" type="image/webp"/>
-<img alt="Food Science Lab &amp; Индивидуальная разработка продуктов" height="669" loading="lazy" src="../images/custom-dev-card.jpg" width="800"/>
+<img alt="Food Science Lab &amp; Индивидуальная разработка продуктов" height="669" loading="lazy" src="../images/custom-dev-card.jpg?v=1.1.0" width="800"/>
 </picture>
 <div class="card-floating-badge">
 <span class="badge-dot"></span>
@@ -297,8 +298,7 @@
 <div class="organic-media-card packaging-media-card">
 <div class="card-media-inner">
 <picture>
-<source srcset="../images/commercial-packaging.webp?v=1.0.9" type="image/webp"/>
-<img alt="Коммерческая упаковка и СТМ Private Label" decoding="async" height="880" loading="lazy" src="../images/commercial-packaging.jpg?v=1.0.9" width="960"/>
+<img alt="Коммерческая упаковка и СТМ Private Label" decoding="async" height="880" loading="lazy" src="../images/commercial-packaging.jpg?v=1.1.0" width="960"/>
 </picture>
 <div class="card-floating-badge">
 <span class="badge-dot"></span>
@@ -343,7 +343,7 @@
 <div class="facility-gallery" id="facility-gallery">
 <div class="facility-card">
 <video autoplay="" class="facility-img" loop="" muted="" playsinline="" style="object-fit: cover; height: 100%;">
-<source src="../images/Video.mp4" type="video/mp4"/>
+<source src="../images/Video.mp4?v=1.1.0" type="video/mp4"/>
 </video>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Прямой Эфир</span>
@@ -351,49 +351,49 @@
 </div>
 </div>
 <div class="facility-card">
-<img alt="Лаборатория Контроля Качества" class="facility-img" height="768" loading="lazy" src="../images/quality-control-lab.jpg" width="1024"/>
+<img alt="Лаборатория Контроля Качества" class="facility-img" height="768" loading="lazy" src="../images/quality-control-lab.jpg?v=1.1.0" width="1024"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Контроль Качества</span>
 <h4 class="facility-title">Лаборатория Контроля Качества</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="Lyophilization Chamber" class="facility-img" height="1600" loading="lazy" src="../images/tf3.jpeg" width="1200"/>
+<img alt="Lyophilization Chamber" class="facility-img" height="1600" loading="lazy" src="../images/tf3.jpeg?v=1.1.0" width="1200"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Сублимационная Сушка</span>
 <h4 class="facility-title">Сублимационная Камера в Сборе</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="PLC Controls" class="facility-img" height="1600" loading="lazy" src="../images/tf4.jpeg" width="1200"/>
+<img alt="PLC Controls" class="facility-img" height="1600" loading="lazy" src="../images/tf4.jpeg?v=1.1.0" width="1200"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Диагностика АСУ ТП</span>
 <h4 class="facility-title">Параметры и Контроль Системы</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="Линия Упаковки в Среде Азота" class="facility-img" height="1024" loading="lazy" src="../images/nitrogen-packaging.jpg" width="768"/>
+<img alt="Линия Упаковки в Среде Азота" class="facility-img" height="1024" loading="lazy" src="../images/nitrogen-packaging.jpg?v=1.1.0" width="768"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Герметизация Свежести</span>
 <h4 class="facility-title">Линия Упаковки в Среде Азота</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="Vacuum Dryer Blueprint" class="facility-img" height="766" loading="lazy" src="../images/plant-dryer.png" width="1118"/>
+<img alt="Vacuum Dryer Blueprint" class="facility-img" height="766" loading="lazy" src="../images/plant-dryer.png?v=1.1.0" width="1118"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Главный Узел</span>
 <h4 class="facility-title">Вакуум-Сублимационная Сушилка</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="Blast Freezer Blueprint" class="facility-img" height="384" loading="lazy" src="../images/plant-freezer.png" width="1179"/>
+<img alt="Blast Freezer Blueprint" class="facility-img" height="384" loading="lazy" src="../images/plant-freezer.png?v=1.1.0" width="1179"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Система Охлаждения</span>
-<h4 class="facility-title">Камера Шоковой Заморозки -40°C</h4>
+<h4 class="facility-title">Камера Шоковой Заморозки upto -40°C</h4>
 </div>
 </div>
 <div class="facility-card">
-<img alt="Chamber Loading" class="facility-img" height="1600" loading="lazy" src="../images/tf1.jpeg" width="1200"/>
+<img alt="Chamber Loading" class="facility-img" height="1600" loading="lazy" src="../images/tf1.jpeg?v=1.1.0" width="1200"/>
 <div class="facility-overlay">
 <span class="portfolio-category" style="color: var(--accent);">Промышленная Сублимация</span>
 <h4 class="facility-title">Загрузка Лотков в Камеру</h4>
@@ -447,54 +447,102 @@
 <span class="tab-label">Фармацевтика</span>
 </button>
 </div>
-<!-- Featured Active Sector Spotlight Banner -->
-<div class="sectors-spotlight-card" id="sector-spotlight">
-<div class="spotlight-visual">
-<div class="spotlight-img-frame">
-<img alt="Фрукты Processing" height="507" id="spotlight-img" loading="lazy" src="../images/fruits.png" width="606"/>
-<div class="spotlight-badge" id="spotlight-badge">🍓 100% Сохранение Состава</div>
-</div>
-</div>
+<div class="sectors-spotlight-card sector-panel active" data-sector="fruits" id="sector-spotlight">
+<div class="spotlight-visual"><div class="spotlight-img-frame"><img alt="Сублимированные Органические Фрукты" height="507" loading="lazy" src="../images/fruits.png?v=1.1.0" width="606"/><div class="spotlight-badge">🍓 100% Натурально</div></div></div>
 <div class="spotlight-content">
-<div class="spotlight-category" id="spotlight-category">Переработка Фруктов и Порошки</div>
-<h3 class="spotlight-title" id="spotlight-title">Freeze-Dried Organic Фрукты</h3>
-<p class="spotlight-desc" id="spotlight-desc">Сохранение яркого вкуса, цвета и естественной сладости
-                        без сахара, масел и консервантов.</p>
+<div class="spotlight-category">Переработка Фруктов и Порошки</div>
+<h3 class="spotlight-title">Сублимированные Органические Фрукты</h3>
+<p class="spotlight-desc">Сохранение насыщенного вкуса, природного цвета и сладости спелых фруктов без добавления сахара, масел и консервантов.</p>
 <div class="spotlight-details">
-<div class="spotlight-feature-col">
-<h4>Сферы Применения</h4>
-<div class="application-chips" id="spotlight-apps">
-<span class="chip">Смузи и Коктейли</span>
-<span class="chip">Сухие Завтраки и Мюсли</span>
-<span class="chip">Кондитерские Изделия</span>
-<span class="chip">Детское Питание</span>
-<span class="chip">Полезные Снеки</span>
+<div class="spotlight-feature-col"><h4>Популярные Сферы</h4><div class="application-chips"><span class="chip">Смузи-Смеси</span><span class="chip">Сухие Завтраки</span><span class="chip">Кондитерские Изделия</span><span class="chip">Детское Питание</span><span class="chip">Полезные Снеки</span></div></div>
+<div class="spotlight-metrics"><div class="metric-item"><span class="metric-val">До 98%+</span><span class="metric-label">Сохранность Нутриентов</span></div><div class="metric-item"><span class="metric-val">0%</span><span class="metric-label">Добавленного Сахара</span></div><div class="metric-item"><span class="metric-val">12–24 Мес.</span><span class="metric-label">Хранение Без Холода</span></div></div>
+</div>
+<div class="spotlight-cta"><a class="btn btn-primary sector-inquire-btn" data-service="fruits" href="#contact"><span>Запросить Фрукты Оптом</span><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div>
 </div>
 </div>
-<div class="spotlight-metrics">
-<div class="metric-item">
-<span class="metric-val" id="spotlight-metric-1">98%+</span>
-<span class="metric-label" id="spotlight-label-1">Сохранение Витаминов</span>
+<div class="sectors-spotlight-card sector-panel" data-sector="vegetables">
+<div class="spotlight-visual"><div class="spotlight-img-frame"><img alt="Цельные Сублимированные Овощи и Кубики" height="507" loading="lazy" src="../images/vegetables.png?v=1.1.0" width="606"/><div class="spotlight-badge">🥦 Мгновенное Восстановление</div></div></div>
+<div class="spotlight-content">
+<div class="spotlight-category">Сублимация Овощей и Кубики</div>
+<h3 class="spotlight-title">Цельные Сублимированные Овощи и Кубики</h3>
+<p class="spotlight-desc">Сохранение клеточной структуры, ярких природных пигментов, клетчатки и быстрое восстановление в горячей или холодной воде.</p>
+<div class="spotlight-details">
+<div class="spotlight-feature-col"><h4>Популярные Сферы</h4><div class="application-chips"><span class="chip">Супы и Бульоны</span><span class="chip">Наборы для Готовки</span><span class="chip">Смеси Приправ</span><span class="chip">Походные Рационы</span><span class="chip">Промышленное Сырьё</span></div></div>
+<div class="spotlight-metrics"><div class="metric-item"><span class="metric-val">До 100%</span><span class="metric-label">Клетчатка и Цвет</span></div><div class="metric-item"><span class="metric-val">&lt;3 Мин.</span><span class="metric-label">Время Восстановления</span></div><div class="metric-item"><span class="metric-val">До 2 Лет</span><span class="metric-label">Стабильность</span></div></div>
 </div>
-<div class="metric-item">
-<span class="metric-val" id="spotlight-metric-2">0%</span>
-<span class="metric-label" id="spotlight-label-2">Без Сахара и Добавок</span>
-</div>
-<div class="metric-item">
-<span class="metric-val" id="spotlight-metric-3">24 Мес</span>
-<span class="metric-label" id="spotlight-label-3">Срок Хранения при Т-комн.</span>
-</div>
+<div class="spotlight-cta"><a class="btn btn-primary sector-inquire-btn" data-service="vegetables" href="#contact"><span>Запросить Овощи Оптом</span><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div>
 </div>
 </div>
-<div class="spotlight-cta">
-<a class="btn btn-primary sector-inquire-btn" data-service="fruits" href="#contact" id="spotlight-cta-btn">
-<span>Inquire for Фрукты Solutions</span>
-<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20">
-<path d="M5 12h14M12 5l7 7-7 7"></path>
-</svg>
-</a>
+<div class="sectors-spotlight-card sector-panel" data-sector="herbs">
+<div class="spotlight-visual"><div class="spotlight-img-frame"><img alt="Ароматические Травы и Ботанические Экстракты" height="507" loading="lazy" src="../images/herbs.png?v=1.1.0" width="606"/><div class="spotlight-badge">🌿 Эфирные Масла Сохранены</div></div></div>
+<div class="spotlight-content">
+<div class="spotlight-category">Сублимация Трав и Растений</div>
+<h3 class="spotlight-title">Ароматические Травы и Ботанические Экстракты</h3>
+<p class="spotlight-desc">Бережное удержание летучих эфирных масел, природного аромата и биологически активных веществ при низкотемпературной сублимации.</p>
+<div class="spotlight-details">
+<div class="spotlight-feature-col"><h4>Популярные Сферы</h4><div class="application-chips"><span class="chip">Кулинарные Смеси</span><span class="chip">Чаи и Настои</span><span class="chip">Wellness-Продукты</span><span class="chip">Косметические Экстракты</span><span class="chip">Аюрведическое Сырьё</span></div></div>
+<div class="spotlight-metrics"><div class="metric-item"><span class="metric-val">До 95%+</span><span class="metric-label">Эфирные Масла</span></div><div class="metric-item"><span class="metric-val">Высокая</span><span class="metric-label">Насыщенность Вкуса</span></div><div class="metric-item"><span class="metric-val">100%</span><span class="metric-label">Чистота Состава</span></div></div>
+</div>
+<div class="spotlight-cta"><a class="btn btn-primary sector-inquire-btn" data-service="herbs" href="#contact"><span>Запросить Травы Оптом</span><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div>
 </div>
 </div>
+<div class="sectors-spotlight-card sector-panel" data-sector="readyto-eat">
+<div class="spotlight-visual"><div class="spotlight-img-frame"><img alt="Готовые Блюда (RTE) и Сублимированный Рис" height="507" loading="lazy" src="../images/readyto-eat.png?v=1.1.0" width="606"/><div class="spotlight-badge">🍛 Без Консервантов</div></div></div>
+<div class="spotlight-content">
+<div class="spotlight-category">Готовые Блюда RTE и Рис</div>
+<h3 class="spotlight-title">Готовые Блюда (RTE) и Сублимированный Рис</h3>
+<p class="spotlight-desc">Готовые сублимированные блюда и варёный рис (белый, бурый, басмати), восстанавливаемые за 3–5 минут горячей водой без холодильника.</p>
+<div class="spotlight-details">
+<div class="spotlight-feature-col"><h4>Популярные Сферы</h4><div class="application-chips"><span class="chip">Басмати и Белый Рис</span><span class="chip">Армейские и ЧС Пайки</span><span class="chip">Авиа- и Кейтеринг</span><span class="chip">Походы и Кемпинг</span><span class="chip">Наборы RTE под СТМ</span></div></div>
+<div class="spotlight-metrics"><div class="metric-item"><span class="metric-val">Лёгкий Вес</span><span class="metric-label">До -80% массы</span></div><div class="metric-item"><span class="metric-val">Мгновенно</span><span class="metric-label">Добавить кипяток</span></div><div class="metric-item"><span class="metric-val">12–24 Мес.</span><span class="metric-label">Без холодильника</span></div></div>
+</div>
+<div class="spotlight-cta"><a class="btn btn-primary sector-inquire-btn" data-service="ready-to-eat" href="#contact"><span>Запросить Блюда RTE и Рис</span><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div>
+</div>
+</div>
+<div class="sectors-spotlight-card sector-panel" data-sector="pharmaceuticals">
+<div class="spotlight-visual"><div class="spotlight-img-frame"><img alt="Сублимация Фармацевтического Сырья" height="507" loading="lazy" src="../images/pharmaceuticals.png?v=1.1.0" width="606"/><div class="spotlight-badge">💊 Высокая Чистота</div></div></div>
+<div class="spotlight-content">
+<div class="spotlight-category">Фармацевтическая Сублимация</div>
+<h3 class="spotlight-title">Сублимация Фармацевтического Сырья</h3>
+<p class="spotlight-desc">Строго контролируемая низкотемпературная лиофилизация для термочувствительных субстанций, пробиотиков и биоэкстрактов.</p>
+<div class="spotlight-details">
+
+<div class="spotlight-metrics"><div class="metric-item"><span class="metric-val">Контракт</span><span class="metric-label">Сертифицированный Цех</span></div><div class="metric-item"><span class="metric-val">Upto -40°C</span><span class="metric-label">Точная Заморозка</span></div><div class="metric-item"><span class="metric-val">Чистота</span><span class="metric-label">Строгий Контроль</span></div></div>
+</div>
+<div class="spotlight-cta"><a class="btn btn-primary sector-inquire-btn" data-service="pharmaceuticals" href="#contact"><span>Запросить Фарм-Услуги</span><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+<!-- --- B2B BULK RTE MEALS & INSTITUTIONAL SUPPLY SECTION --- -->
+<section class="b2b-solutions-section" id="bulk-solutions">
+<div class="container">
+<div class="section-header">
+<span class="section-subtitle">Коммерческие и Институциональные Поставки</span>
+<h2 class="section-title">Готовые Блюда RTE Оптом и Промышленные Поставки</h2>
+<p class="section-desc">Сертифицированный по BRCGS, US FDA и FSSAI производитель и экспортёр готовых блюд RTE, варёного риса и продукции оптом.</p>
+</div>
+<div class="b2b-solutions-grid">
+<article class="b2b-solution-card">
+<span class="b2b-card-badge">🍛 Блюда RTE и Рис</span>
+<h3>Сублимированные Блюда RTE и Варёный Рис</h3>
+<p>Готовые сублимированные блюда и варёный белый, бурый и басмати рис быстрого приготовления (3–5 минут).</p>
+<ul class="b2b-bullet-list">
+<li><strong>Опт и СТМ:</strong> Промышленные ингредиенты оптом и контрактное производство под вашим брендом.</li>
+<li><strong>Оптовые Форматы:</strong> Экспортные короба с азотным заполнением и розничные пакеты для сетей и HoReCa.</li>
+</ul>
+<a class="b2b-card-link" href="bulk-freeze-dried-rte-meals.html">Подробнее о Блюдах RTE и Рисе &rarr;</a>
+</article>
+<article class="b2b-solution-card">
+<span class="b2b-card-badge">🌐 Индустрия и Спецзаказчики</span>
+<h3>Пищевые Заводы, Армия, Авиация и Туризм</h3>
+<p>Надёжные сублимированные ингредиенты длительного хранения для пищевой промышленности, бортового питания и резервов ЧС.</p>
+<ul class="b2b-bullet-list">
+<li><strong>Индустрия и Кейтеринг:</strong> Решения для пищевых производств, корпоративного кейтеринга и авиакомпаний.</li>
+<li><strong>Армия, МЧС и Походы:</strong> Облегчённые пайки для военных поставок, ликвидации ЧС, резервов и кемпинга.</li>
+</ul>
+<a class="b2b-card-link" href="institutional-freeze-dried-food.html">Подробнее о Спецпоставках &rarr;</a>
+</article>
 </div>
 </div>
 </section>
@@ -519,8 +567,9 @@
 </div>
 <!-- Stat 3 -->
 <div class="stat-card">
+<span class="stat-upto">Upto</span>
 <div class="stat-number count-number" data-prefix="-" data-suffix="°C" data-target="40">0</div>
-<div class="stat-label">Шоковая Заморозка -40°C</div>
+<div class="stat-label">Шоковая Заморозка upto -40°C</div>
 </div>
 <!-- Stat 4 -->
 <div class="stat-card">
@@ -573,7 +622,7 @@
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-answer">
-<p>Сублимационная сушка (лиофилизация) — это высокотехнологичный метод обезвоживания. Продукт (фрукты, овощи, травы или готовые блюда) замораживается при температуре до -40 °C. Затем в вакуумной камере при мягком нагреве замерзшая влага переходит напрямую из твёрдого льда в пар, минуя жидкую фазу (сублимация). Клеточная структура сохраняется невредимой, удерживая натуральную текстуру, вкус и питательные вещества.</p>
+<p>Сублимационная сушка (лиофилизация) — это высокотехнологичный метод обезвоживания. Продукт (фрукты, овощи, травы или готовые блюда) замораживается при температуре до upto -40 °C. Затем в вакуумной камере при мягком нагреве замерзшая влага переходит напрямую из твёрдого льда в пар, минуя жидкую фазу (сублимация). Клеточная структура сохраняется невредимой, удерживая натуральную текстуру, вкус и питательные вещества.</p>
 </div>
 </div>
 <!-- FAQ Item 2 -->
@@ -593,7 +642,7 @@
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-answer">
-<p>В герметичной барьерной упаковке с поглотителем кислорода срок хранения сублимированных продуктов может достигать 25 лет. В потребительской розничной упаковке стандартный срок составляет от 12 до 24 месяцев.</p>
+<p>В герметичной барьерной упаковке с поглотителем кислорода сублимированные продукты сохраняют длительную стабильность без охлаждения. В потребительской розничной упаковке стандартный срок составляет от 12 до 24 месяцев.</p>
 </div>
 </div>
 <!-- FAQ Item 4 -->
@@ -633,7 +682,7 @@
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-answer">
-<p>Нет. Удаление влаги (остаточная влажность менее 2 %) полностью блокирует развитие бактерий и плесени естественным путём. Продукты Truptyum Foods на 100 % натуральны, не содержат консервантов, красителей, сахара или соли (Clean Label).</p>
+<p>Нет. Вакуумное удаление влаги при лиофилизации полностью блокирует развитие бактерий и плесени естественным путём. Продукты Truptyum Foods на 100 % натуральны, не содержат консервантов, красителей, сахара или соли (Clean Label).</p>
 </div>
 </div>
 <!-- FAQ Item 8 -->
@@ -683,7 +732,7 @@
       "name": "Что такое сублимационная сушка (лиофилизация) и как она работает?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Сублимационная сушка (лиофилизация) — это высокотехнологичный метод обезвоживания. Продукт (фрукты, овощи, травы или готовые блюда) замораживается при температуре до -40 °C. Затем в вакуумной камере при мягком нагреве замерзшая влага переходит напрямую из твёрдого льда в пар, минуя жидкую фазу (сублимация). Клеточная структура сохраняется невредимой, удерживая натуральную текстуру, вкус и питательные вещества."
+        "text": "Сублимационная сушка (лиофилизация) — это высокотехнологичный метод обезвоживания. Продукт (фрукты, овощи, травы или готовые блюда) замораживается при температуре до upto -40 °C. Затем в вакуумной камере при мягком нагреве замерзшая влага переходит напрямую из твёрдого льда в пар, минуя жидкую фазу (сублимация). Клеточная структура сохраняется невредимой, удерживая натуральную текстуру, вкус и питательные вещества."
       }
     },
     {
@@ -699,7 +748,7 @@
       "name": "Каков срок хранения сублимированных пищевых продуктов?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "В герметичной барьерной упаковке с поглотителем кислорода срок хранения сублимированных продуктов может достигать 25 лет. В потребительской розничной упаковке стандартный срок составляет от 12 до 24 месяцев."
+        "text": "В герметичной барьерной упаковке с поглотителем кислорода сублимированные продукты сохраняют длительную стабильность без охлаждения. В потребительской розничной упаковке стандартный срок составляет от 12 до 24 месяцев."
       }
     },
     {
@@ -731,7 +780,7 @@
       "name": "Требуются ли консерванты или химические добавки?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Нет. Удаление влаги (остаточная влажность менее 2 %) полностью блокирует развитие бактерий и плесени естественным путём. Продукты Truptyum Foods на 100 % натуральны, не содержат консервантов, красителей, сахара или соли (Clean Label)."
+        "text": "Нет. Вакуумное удаление влаги при лиофилизации полностью блокирует развитие бактерий и плесени естественным путём. Продукты Truptyum Foods на 100 % натуральны, не содержат консервантов, красителей, сахара или соли (Clean Label)."
       }
     },
     {
@@ -958,21 +1007,21 @@
 <div class="form-group">
 <label for="user-service">Тема Запроса</label>
 <select id="user-service">
-<option value="fruits">Фрукты Lyophilization</option>
-<option value="vegetables">Овощи Processing</option>
-<option value="herbs">Травы и Зелень &amp; Botanical Extracts</option>
-<option value="ready-to-eat">Готовые Блюда Meals</option>
-<option value="pharmaceuticals">Pharmaceutical Grade Sublimation</option>
-<option value="freeze-drying">Сублимационная сушка (General)</option>
-<option value="development">Разработка Продуктов под Заказ</option>
-<option value="white-label">Контрактное производство Opportunity</option>
-<option value="general">General Inquiries</option>
+<option value="fruits">Сублимация Фруктов</option>
+<option value="vegetables">Переработка Овощей</option>
+<option value="herbs">Травы и Растительные Экстракты</option>
+<option value="ready-to-eat">Готовые Блюда (RTE) и Рис</option>
+<option value="pharmaceuticals">Фармацевтическая Сублимация</option>
+<option value="freeze-drying">Промышленная Сублимация (Общий)</option>
+<option value="development">Разработка Продукта под Заказ</option>
+<option value="white-label">Контрактное Производство (White Label)</option>
+<option value="general">Общие Вопросы</option>
 </select>
 </div>
 </div>
 <div class="form-group">
 <label for="user-message">Текст Сообщения *</label>
-<textarea id="user-message" placeholder="Specify bulk food type, quantity, moisture content parameters, or packaging needs..." required="" rows="5"></textarea>
+<textarea id="user-message" placeholder="Укажите тип продукции, объём партии, желаемый формат или требования к упаковке..." required="" rows="5"></textarea>
 </div>
 <button class="btn btn-primary" style="width: 100%;" type="submit">Отправить Заявку</button>
 <div class="form-status" id="form-status"></div>
@@ -1012,11 +1061,13 @@
 </div>
 </div>
 <div class="footer-col">
-<h4>Услуги</h4>
+<h4>Услуги и Решения</h4>
 <ul>
-<li><a href="#services">Сублимационная сушка</a></li>
-<li><a href="#services">Индивидуальная разработка</a></li>
-<li><a href="#services">Контрактное производство</a></li>
+<li><a href="freeze-drying.html">Сублимация / Лиофилизация</a></li>
+<li><a href="customized-product-development.html">Разработка Продуктов</a></li>
+<li><a href="white-labeling.html">Контрактное Производство</a></li>
+<li><a href="bulk-freeze-dried-rte-meals.html">Готовые Блюда RTE и Рис</a></li>
+<li><a href="institutional-freeze-dried-food.html">Поставки для Индустрии и Армии</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -1048,6 +1099,6 @@
 <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
 </svg>
 </a>
-<script src="../js/app.js?v=1.0.5"></script>
+<script src="../js/app.js?v=1.1.1"></script>
 </body>
 </html>

@@ -3,5 +3,31 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /migration_package/
+Disallow: /preview-google-search.html
 
+# Explicit permissions for ChatGPT Search, SearchGPT, Perplexity & AI Answer Engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemaps & Machine-Readable AI Knowledge
 Sitemap: https://truptyumfoods.com/sitemap.xml
+# LLM Knowledge standard: https://truptyumfoods.com/llms.txt
+

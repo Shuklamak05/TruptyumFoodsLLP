@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 1. HEADER SCROLL & ACTIVE STATE ---
     const header = document.querySelector('header');
-    const navLinks = document.querySelectorAll('.nav-links a');
+    const navLinks = document.querySelectorAll('.nav-links > a');
     const sections = document.querySelectorAll('section');
 
     const handleScroll = () => {
@@ -51,6 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileMenuBtn && navLinksContainers.length > 0) {
         mobileMenuBtn.addEventListener('click', () => {
             const isOpened = navLinksContainers[0].classList.contains('active');
+            if (isOpened) {
+                closeLanguageModal();
+            }
             navLinksContainers.forEach(container => container.classList.toggle('active', !isOpened));
 
             // Animation for Hamburger
@@ -408,7 +411,7 @@ const sectorDetailsData = {
         category: "Fruit Processing & Powders",
         title: "Freeze-Dried Organic Fruits",
         desc: "Locking peak flavor, natural moisture, color, and sweetness in organic fruits without any added sugar, oils, or chemical preservatives.",
-        image: "images/fruits.png",
+        image: "images/fruits.png?v=1.1.0",
         badge: "🍓 100% Natural Lock",
         apps: ["Smoothie Blends", "Breakfast Cereals", "Confectionery", "Infant Nutrition", "Healthy Snack Packs"],
         metric1: "Upto 98%+",
@@ -424,7 +427,7 @@ const sectorDetailsData = {
         category: "Vegetable Dehydration & Dices",
         title: "Freeze-Dried Whole Vegetables & Dices",
         desc: "Preserving natural cellular structure, vivid organic pigments, dietary fiber, and lightning-fast rehydration capabilities upon hot or cold liquid exposure.",
-        image: "images/vegetables.png",
+        image: "images/vegetables.png?v=1.1.0",
         badge: "🥦 Instant Rehydration",
         apps: ["Instant Soups & Broths", "Ready-to-Cook Meal Kits", "Seasoning Blends", "Outdoor Rations", "Industrial Ingredients"],
         metric1: "Upto 100%",
@@ -440,7 +443,7 @@ const sectorDetailsData = {
         category: "Botanical & Herb Sublimation",
         title: "Aromatic Botanical & Herb Extracts",
         desc: "Retaining delicate essential oils, volatile aroma compounds, active bio-nutrients, and deep medicinal potency through low-temperature vacuum sublimations.",
-        image: "images/herbs.png",
+        image: "images/herbs.png?v=1.1.0",
         badge: "🌿 Essential Oils Saved",
         apps: ["Culinary Herb Blends", "Botanical Teas & Infusions", "Wellness Formulations", "Cosmetic Extracts", "Ayurvedic Potency"],
         metric1: "Upto 95%+",
@@ -453,12 +456,12 @@ const sectorDetailsData = {
         btnText: "Inquire for Herbs Solutions"
     },
     'readyto-eat': {
-        category: "Prepared Meal Sublimation",
-        title: "Instant Gourmet Ready-To-Eat Meals",
-        desc: "Ultra-convenient instant gourmet culinary solutions engineered for rapid preparation, zero chemical preservatives, and long-term expedition or office storage.",
-        image: "images/readyto-eat.png",
+        category: "Bulk RTE Meals & Freeze-Dried Rice",
+        title: "Freeze-Dried Ready-to-Eat Meals & Cooked Rice",
+        desc: "Commercial freeze-dried instant food, freeze-dried cooked rice (white, brown & basmati), and bulk freeze-dried meals engineered for 3–5 minute hot-water preparation without refrigeration.",
+        image: "images/readyto-eat.png?v=1.1.0",
         badge: "🍛 Zero Preservatives",
-        apps: ["Gourmet Rice & Curry Kits", "Defense & Field Rations", "Outdoor Expeditions", "Desk Lunch Solutions", "Travel & Trek Packs"],
+        apps: ["Freeze-Dried Basmati & White Rice", "Military & Disaster Relief Rations", "Airline & Institutional Catering", "Outdoor & Camping Meals", "Private Label RTE Kits"],
         metric1: "Light",
         label1: "Upto 80% Weight Reduction",
         metric2: "Instant",
@@ -472,7 +475,7 @@ const sectorDetailsData = {
         category: "Pharmaceuticals Processing",
         title: "Pharmaceuticals Raw Material Sublimation",
         desc: "Strictly controlled low-temperature lyophilization designed for heat-sensitive active pharmaceutical ingredients, bio-extracts, and pharmaceutical raw materials.",
-        image: "images/pharmaceuticals.png",
+        image: "images/pharmaceuticals.png?v=1.1.0",
         badge: "💊 High Purity Standard",
         apps: [],
         metric1: "Job Work",
@@ -487,21 +490,26 @@ const sectorDetailsData = {
 };
 
 window.switchSector = function (sectorKey) {
-    const data = sectorDetailsData[sectorKey];
-    if (!data) return;
-
     // 1. Synchronously update active state on tab buttons
     const tabBtns = document.querySelectorAll('.sector-tab-btn');
     tabBtns.forEach(btn => {
         const key = btn.getAttribute('data-sector');
-        if (key === sectorKey) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
+        btn.classList.toggle('active', key === sectorKey);
     });
 
-    // 2. Instant content and image update (zero lag)
+    // 2. If static crawlable sector panels are present in HTML, toggle them directly
+    const staticPanels = document.querySelectorAll('.sector-panel');
+    if (staticPanels.length > 0) {
+        staticPanels.forEach(panel => {
+            panel.classList.toggle('active', panel.getAttribute('data-sector') === sectorKey);
+        });
+        return;
+    }
+
+    const data = sectorDetailsData[sectorKey];
+    if (!data) return;
+
+    // 3. Fallback for localized pages using single dynamic spotlight container
     const spotlightImg = document.getElementById('spotlight-img');
     const spotlightBadge = document.getElementById('spotlight-badge');
     const spotlightCat = document.getElementById('spotlight-category');
@@ -517,7 +525,7 @@ window.switchSector = function (sectorKey) {
     const ctaBtn = document.getElementById('spotlight-cta-btn');
 
     if (spotlightImg) {
-        const isSubdir = window.location.pathname.match(/\/(de|fr|es|ru|uk|au)(\/|$)/);
+        const isSubdir = window.location.pathname.match(/\/(de|fr|es|ru|uk|au|ja)(\/|$)/);
         const prefix = isSubdir ? '../' : '';
         spotlightImg.src = prefix + data.image;
         spotlightImg.alt = data.title;
@@ -562,7 +570,7 @@ function initSectorsShowcase() {
     if (tabBtns.length === 0) return;
 
     // Preload all sector images into browser memory immediately
-    const isSubdir = window.location.pathname.match(/\/(de|fr|es|ru|uk|au)(\/|$)/);
+    const isSubdir = window.location.pathname.match(/\/(de|fr|es|ru|uk|au|ja)(\/|$)/);
     const prefix = isSubdir ? '../' : '';
     Object.values(sectorDetailsData).forEach(sector => {
         const preload = new Image();
@@ -579,8 +587,7 @@ function initSectorsShowcase() {
         });
     });
 
-    const ctaBtn = document.getElementById('spotlight-cta-btn');
-    if (ctaBtn) {
+    document.querySelectorAll('.sector-inquire-btn').forEach(ctaBtn => {
         ctaBtn.addEventListener('click', () => {
             const serviceVal = ctaBtn.getAttribute('data-service');
             const userServiceSelect = document.getElementById('user-service');
@@ -588,7 +595,7 @@ function initSectorsShowcase() {
                 userServiceSelect.value = serviceVal;
             }
         });
-    }
+    });
 }
 
 if (document.readyState === 'loading') {
@@ -598,37 +605,187 @@ if (document.readyState === 'loading') {
 }
 
 // --- LANGUAGE SELECTOR & AUTO GEO-ROUTING ---
+function saveSelectedLanguage(href) {
+    const targetHref = href || '';
+    let targetLang = 'en';
+    if (targetHref.includes('/de/') || targetHref.includes('de/')) targetLang = 'de';
+    else if (targetHref.includes('/fr/') || targetHref.includes('fr/')) targetLang = 'fr';
+    else if (targetHref.includes('/es/') || targetHref.includes('es/')) targetLang = 'es';
+    else if (targetHref.includes('/ru/') || targetHref.includes('ru/')) targetLang = 'ru';
+    else if (targetHref.includes('/uk/') || targetHref.includes('uk/')) targetLang = 'uk';
+    else if (targetHref.includes('/au/') || targetHref.includes('au/')) targetLang = 'au';
+    else if (targetHref.includes('/ja/') || targetHref.includes('ja/')) targetLang = 'ja';
+
+    localStorage.setItem('truptyum_user_lang', targetLang);
+}
+
+function getLocalizedLangModalCopy() {
+    const docLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+    if (docLang.startsWith('de')) return { title: 'Sprache auswählen', closeLabel: 'Schließen' };
+    if (docLang.startsWith('fr')) return { title: 'Choisir la langue', closeLabel: 'Fermer' };
+    if (docLang.startsWith('es')) return { title: 'Seleccionar idioma', closeLabel: 'Cerrar' };
+    if (docLang.startsWith('ru')) return { title: 'Выберите язык', closeLabel: 'Закрыть' };
+    if (docLang.startsWith('ja')) return { title: '言語を選択', closeLabel: '閉じる' };
+    return { title: 'Select Language', closeLabel: 'Close' };
+}
+
+function createLanguageModal(sourceLinks) {
+    const existing = document.getElementById('lang-modal-overlay');
+    if (existing) return existing;
+
+    const { title, closeLabel } = getLocalizedLangModalCopy();
+    const overlay = document.createElement('div');
+    overlay.id = 'lang-modal-overlay';
+    overlay.className = 'lang-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'lang-modal-title');
+    overlay.hidden = true;
+
+    const modal = document.createElement('div');
+    modal.className = 'lang-modal';
+
+    const header = document.createElement('div');
+    header.className = 'lang-modal-header';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'lang-modal-title-wrap';
+    titleWrap.innerHTML = `<span class="lang-modal-globe" aria-hidden="true">🌐</span>`;
+
+    const titleEl = document.createElement('h3');
+    titleEl.id = 'lang-modal-title';
+    titleEl.className = 'lang-modal-title';
+    titleEl.textContent = title;
+    titleWrap.appendChild(titleEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'lang-modal-close';
+    closeBtn.setAttribute('aria-label', closeLabel);
+    closeBtn.textContent = '×';
+
+    header.appendChild(titleWrap);
+    header.appendChild(closeBtn);
+
+    const list = document.createElement('div');
+    list.className = 'lang-modal-list';
+
+    sourceLinks.forEach(sourceLink => {
+        const option = document.createElement('a');
+        option.href = sourceLink.getAttribute('href') || '#';
+        option.className = 'lang-modal-option' + (sourceLink.classList.contains('active') ? ' active' : '');
+
+        const main = document.createElement('span');
+        main.className = 'lang-modal-option-main';
+        main.innerHTML = sourceLink.innerHTML;
+        option.appendChild(main);
+
+        if (sourceLink.classList.contains('active')) {
+            const check = document.createElement('span');
+            check.className = 'lang-modal-check';
+            check.setAttribute('aria-hidden', 'true');
+            check.textContent = '✓';
+            option.appendChild(check);
+        }
+
+        option.addEventListener('click', function () {
+            saveSelectedLanguage(this.getAttribute('href'));
+            closeLanguageModal();
+        });
+
+        list.appendChild(option);
+    });
+
+    modal.appendChild(header);
+    modal.appendChild(list);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    closeBtn.addEventListener('click', closeLanguageModal);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+            closeLanguageModal();
+        }
+    });
+
+    return overlay;
+}
+
+let langModalCloseTimer = null;
+
+function openLanguageModal(sourceLinks) {
+    const overlay = createLanguageModal(sourceLinks);
+    if (langModalCloseTimer) {
+        clearTimeout(langModalCloseTimer);
+        langModalCloseTimer = null;
+    }
+
+    overlay.hidden = false;
+    document.body.classList.add('lang-modal-open');
+    // Force layout so opacity/transform transitions run after removing [hidden]
+    void overlay.offsetHeight;
+    overlay.classList.add('is-open');
+
+    const closeBtn = overlay.querySelector('.lang-modal-close');
+    if (closeBtn) closeBtn.focus();
+}
+
+function closeLanguageModal() {
+    const overlay = document.getElementById('lang-modal-overlay');
+    if (!overlay || overlay.hidden) return;
+
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('lang-modal-open');
+    langModalCloseTimer = setTimeout(() => {
+        if (!overlay.classList.contains('is-open')) {
+            overlay.hidden = true;
+        }
+    }, 260);
+}
+
 function initLanguageSelector() {
     const langSelectors = document.querySelectorAll('.lang-selector');
+    const mobileMediaQuery = window.matchMedia('(max-width: 1024px)');
+
     langSelectors.forEach(selector => {
         const btn = selector.querySelector('.lang-btn');
         if (!btn) return;
 
+        const langLinks = selector.querySelectorAll('.lang-dropdown a');
+
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (mobileMediaQuery.matches) {
+                langSelectors.forEach(s => s.classList.remove('active'));
+                openLanguageModal(langLinks);
+                return;
+            }
             selector.classList.toggle('active');
         });
 
         // Store manual language selection in localStorage
-        const langLinks = selector.querySelectorAll('.lang-dropdown a');
         langLinks.forEach(link => {
             link.addEventListener('click', function () {
-                const href = this.getAttribute('href') || '';
-                let targetLang = 'en';
-                if (href.includes('/de/') || href.includes('de/')) targetLang = 'de';
-                else if (href.includes('/fr/') || href.includes('fr/')) targetLang = 'fr';
-                else if (href.includes('/es/') || href.includes('es/')) targetLang = 'es';
-                else if (href.includes('/ru/') || href.includes('ru/')) targetLang = 'ru';
-                else if (href.includes('/uk/') || href.includes('uk/')) targetLang = 'uk';
-                else if (href.includes('/au/') || href.includes('au/')) targetLang = 'au';
-
-                localStorage.setItem('truptyum_user_lang', targetLang);
+                saveSelectedLanguage(this.getAttribute('href'));
             });
         });
     });
 
     document.addEventListener('click', () => {
         langSelectors.forEach(selector => selector.classList.remove('active'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeLanguageModal();
+            langSelectors.forEach(selector => selector.classList.remove('active'));
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (!mobileMediaQuery.matches) {
+            closeLanguageModal();
+        }
     });
 
     // Auto Geo / Browser Language Redirect (for root pages)
@@ -638,32 +795,53 @@ function initLanguageSelector() {
 function autoRouteLanguage() {
     const path = window.location.pathname;
 
-    // Do not redirect if already inside a language subfolder or if search engine bot
-    if (path.match(/^\/(de|fr|es|ru|uk|au)(\/|$)/)) return;
-    if (navigator.userAgent.match(/(bot|crawler|spider|slurp|googlebot|yandexbot)/i)) return;
+    // Only suggest localized portal on root pages and never force-redirect crawlers or users
+    if (path.match(/^\/(de|fr|es|ru|uk|au|ja)(\/|$)/)) return;
+    if (navigator.userAgent.match(/(bot|crawler|spider|slurp|googlebot|yandexbot|bingbot|gptbot)/i)) return;
+    if (sessionStorage.getItem('truptyum_lang_banner_dismissed') === '1') return;
 
-    let targetLang = localStorage.getItem('truptyum_user_lang');
-    if (!targetLang) {
-        const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        if (userLang.startsWith('de')) targetLang = 'de';
-        else if (userLang.startsWith('fr')) targetLang = 'fr';
-        else if (userLang.startsWith('es')) targetLang = 'es';
-        else if (userLang.startsWith('ru')) targetLang = 'ru';
-        else if (userLang.includes('gb') || userLang.includes('uk')) targetLang = 'uk';
-        else if (userLang.includes('au')) targetLang = 'au';
+    const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    let targetLang = '';
+    let label = '';
+    if (userLang.startsWith('de')) { targetLang = 'de'; label = 'Deutsch'; }
+    else if (userLang.startsWith('fr')) { targetLang = 'fr'; label = 'Français'; }
+    else if (userLang.startsWith('es')) { targetLang = 'es'; label = 'Español'; }
+    else if (userLang.startsWith('ru')) { targetLang = 'ru'; label = 'Русский'; }
+    else if (userLang.startsWith('ja')) { targetLang = 'ja'; label = '日本語'; }
+    else if (userLang.includes('gb') || userLang.includes('uk')) { targetLang = 'uk'; label = 'English (UK)'; }
+    else if (userLang.includes('au')) { targetLang = 'au'; label = 'English (AU)'; }
+
+    const storedLang = localStorage.getItem('truptyum_user_lang');
+    if (storedLang === 'en' || !targetLang) return;
+
+    let currentFile = path.split('/').pop();
+    if (!currentFile || currentFile === '') {
+        currentFile = 'index.html';
+    } else if (!currentFile.endsWith('.html')) {
+        currentFile = currentFile + '.html';
     }
 
-    if (targetLang && ['de', 'fr', 'es', 'ru', 'uk', 'au'].includes(targetLang)) {
-        let currentFile = path.split('/').pop();
-        if (!currentFile || currentFile === '') {
-            currentFile = 'index.html';
-        } else if (!currentFile.endsWith('.html')) {
-            currentFile = currentFile + '.html';
-        }
+    const supportedInSubdir = ['index.html', 'about-us.html', 'freeze-drying.html', 'customized-product-development.html', 'white-labeling.html', 'bulk-freeze-dried-rte-meals.html', 'institutional-freeze-dried-food.html'];
+    const targetFile = supportedInSubdir.includes(currentFile) ? currentFile : 'index.html';
+    const targetUrl = `/${targetLang}/${targetFile}`;
 
-        const targetUrl = `/${targetLang}/${currentFile}`;
-        window.location.replace(targetUrl);
-    }
+    if (document.getElementById('seo-lang-banner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'seo-lang-banner';
+    banner.className = 'seo-lang-banner';
+    banner.innerHTML = `
+        <span>View this site in <strong>${label}</strong>?</span>
+        <a href="${targetUrl}">Switch to ${label}</a>
+        <button type="button" aria-label="Dismiss language suggestion">&times;</button>
+    `;
+    banner.querySelector('a').addEventListener('click', () => {
+        localStorage.setItem('truptyum_user_lang', targetLang);
+    });
+    banner.querySelector('button').addEventListener('click', () => {
+        sessionStorage.setItem('truptyum_lang_banner_dismissed', '1');
+        banner.remove();
+    });
+    document.body.appendChild(banner);
 }
 
 if (document.readyState === 'loading') {
